@@ -215,7 +215,10 @@ def handle_message(message):
             f"🕐 {fecha} {hora}"
         ), parse_mode="Markdown")
     except Exception as e:
-        bot.reply_to(message, f"❌ Error al guardar: {e}")
+        import traceback
+        error_detalle = traceback.format_exc()
+        print(f"ERROR COMPLETO:\n{error_detalle}", flush=True)
+        bot.reply_to(message, f"❌ Error al guardar:\n`{error_detalle[-500:]}`", parse_mode="Markdown")
 
 if __name__ == "__main__":
     print("Bot corriendo...")
